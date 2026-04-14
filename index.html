@@ -1,16 +1,15 @@
+html
 <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Арахнофобия | Информационный гид</title>
+    <title>Арахнофобия | Помощь при страхе пауков</title>
     <style>
-        /* Сброс и базовые стили */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            user-select: none; /* для имитации приложения, не мешает тексту */
         }
 
         body {
@@ -22,12 +21,17 @@
             font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
         }
 
-        /* Подключаем кастомные шрифты (заглушки для реального отображения) */
+        /* кастомные шрифты (имитация) */
         @font-face {
             font-family: 'Vipnagorgialla';
-            src: local('Arial Black'), local('Impact');
+            src: local('Impact'), local('Arial Black');
             font-weight: 700;
             font-style: normal;
+        }
+        @font-face {
+            font-family: 'Vipnagorgialla';
+            src: local('Arial Black');
+            font-weight: 400;
         }
         @font-face {
             font-family: 'Argentum Sans';
@@ -39,168 +43,176 @@
             font-family: 'Argentum Sans';
             src: local('Segoe UI Semibold'), local('Helvetica Neue Medium');
             font-weight: 500;
-            font-style: normal;
         }
 
-        /* Основной контейнер — iPhone 13/14 стиль */
-        .phone-app {
+        /* главный контейнер-телефон */
+        .phone {
             position: relative;
             width: 390px;
             height: 3376px;
-            overflow-y: scroll;
+            overflow-y: auto;
             background: #F0F0F0;
             background: color(display-p3 0.941 0.941 0.941);
-            box-shadow: 0 0 0 8px #2c2c2c, 0 0 0 12px #3e3e3e;
+            box-shadow: 0 0 0 6px #2c2c2c, 0 0 0 12px #3e3e3e;
             border-radius: 44px;
             scroll-behavior: smooth;
         }
-
-        /* Скрываем скроллбар для эстетики, но оставляем функционал */
-        .phone-app::-webkit-scrollbar {
+        .phone::-webkit-scrollbar {
             width: 4px;
             background: transparent;
         }
-        .phone-app::-webkit-scrollbar-thumb {
+        .phone::-webkit-scrollbar-thumb {
             background: rgba(0,0,0,0.2);
-            border-radius: 20px;
+            border-radius: 10px;
         }
 
-        /* Все абсолютные элементы в рамках родителя */
-        .phone-app {
-            position: relative;
+        /* все внутренние блоки позиционируются абсолютно */
+        .abs {
+            position: absolute;
         }
 
-        /* Псевдо-изображения (заглушки для картинок, чтобы не было битых ссылок) */
+        /* изображения-заглушки для картинок (чтобы не было битых ссылок) */
         .mock-img {
-            background: #b0b0b0;
+            background: #9e9e9e;
+            background-size: cover;
+            background-position: center;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-size: 32px;
             color: #2c2c2c;
-            font-size: 14px;
-            font-family: monospace;
-            text-align: center;
-            background-size: cover;
-            background-position: center;
         }
 
-        /* Обеспечиваем наследование шрифтов */
-        body, .phone-app {
-            font-family: 'Argentum Sans', system-ui, sans-serif;
+        /* кнопки, ссылки */
+        .clickable {
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .clickable:active {
+            opacity: 0.7;
         }
 
-        /* для точного позиционирования каждого блока */
-        .abs {
+        /* блоки-страницы, которые изначально скрыты, кроме главной */
+        .page {
             position: absolute;
+            width: 390px;
+            height: 844px;
+            left: 0;
+            top: 0;
+            background: #F0F0F0;
+            display: none;
+            z-index: 10;
+        }
+        .page.active {
+            display: block;
+        }
+        /* переопределяем для главной, чтобы была видна в потоке документа, а не абсолютно */
+        .main-page {
+            position: relative;
+            width: 390px;
+            height: 3376px;
+            background: #F0F0F0;
+            display: block;
+            z-index: 5;
         }
     </style>
 </head>
 <body>
-<div class="phone-app">
-    <!-- ========== ГЛАВНЫЙ ЭКРАН (ОСНОВНАЯ СТРАНИЦА) все блоки ========== -->
-    
-    <!-- Group 1 / Rectangle 3 (верхний серый блок) -->
-    <div style="position: absolute; width: 390px; height: 477px; left: 0px; top: 129px; background: #DDDDDD; background: color(display-p3 0.867 0.867 0.867); box-shadow: 0px 4px 8.7px rgba(0,0,0,0.07), inset 0px 4px 11.6px rgba(0,0,0,0.25); border-radius: 0px 0px 80px 80px;"></div>
-    
-    <!-- Vector (декоративная полоска) -->
-    <div style="position: absolute; left: 11.79%; right: 11.79%; top: 7.76%; bottom: 82.79%; background: #E6E6E6; background: color(display-p3 0.902 0.902 0.902); box-shadow: 0px 4px 4px rgba(0,0,0,0.13);"></div>
-    
-    <!-- Заголовок "Арахнофобия" -->
-    <div style="position: absolute; width: 356px; height: 42px; left: 17px; top: 169px; font-family: 'Vipnagorgialla'; font-style: normal; font-weight: 700; font-size: 36px; line-height: 43px; text-align: center; color: #000000;">Арахнофобия</div>
-    
-    <!-- Подзаголовок "И как же от нее избавиться?" -->
-    <div style="position: absolute; width: 356px; height: 42px; left: 17px; top: 219px; font-family: 'Argentum Sans'; font-style: normal; font-weight: 300; font-size: 20px; line-height: 26px; text-align: center; color: #000000;">И как же от нее избавиться?</div>
-    
-    <!-- Текст "Что такое арахнофобия?" -->
-    <div style="position: absolute; width: 397px; height: 73px; left: 9px; top: 664px; font-family: 'Vipnagorgialla'; font-style: normal; font-weight: 700; font-size: 28px; line-height: 34px; color: #000000;">Что такое арахнофобия?</div>
-    
-    <!-- Описание абзац -->
-    <div style="position: absolute; width: 356px; height: 135px; left: 9px; top: 754px; font-family: 'Argentum Sans'; font-style: normal; font-weight: 500; font-size: 16px; line-height: 21px; color: #000000;">Арахнофобия — распространенный и часто необоснованный страх пауков. Даже картинки и видео с паукообразными могут вызывать панический страх у людей.</div>
-    
-    <!-- Линия 1 -->
-    <div style="position: absolute; width: 126px; height: 0px; left: 9px; top: 921px; border: 1px solid rgba(0,0,0,0.4); filter: blur(0.5px);"></div>
-    
-    <!-- Картинка 2026-04-03_18-34-50 1 -->
-    <div style="position: absolute; width: 364px; height: 198px; left: 13px; top: 979px; background: #9e9e9e; border-radius: 0px 110px; background-image: url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 364 198\"><rect width=\"364\" height=\"198\" fill=\"%23808080\"/><text x=\"50%\" y=\"50%\" dominant-baseline=\"middle\" text-anchor=\"middle\" fill=\"white\" font-size=\"14\">иллюстрация паука</text></svg>'); background-size: cover;" class="mock-img">🕷️</div>
-    
-    <!-- Заголовок "Проявления" -->
-    <div style="position: absolute; width: 254px; height: 38px; left: 13px; top: 1244px; font-family: 'Vipnagorgialla'; font-style: normal; font-weight: 700; font-size: 28px; line-height: 34px; color: #000000;">Проявления</div>
-    
-    <!-- Текст проявления -->
-    <div style="position: absolute; width: 356px; height: 69px; left: 13px; top: 1336px; font-family: 'Argentum Sans'; font-style: normal; font-weight: 300; font-size: 16px; line-height: 21px; color: #000000;">Существует ряд проявлений данной фобии. Это как и физические реакции, так и эмоциональные.</div>
-    
-    <!-- Кнопка "Подробнее" Component 1 -->
-    <div style="position: absolute; width: 127px; height: 28px; left: 14px; top: 1443px; cursor: pointer;" onclick="location.href='#page-proyavleniya'">
-        <div style="position: absolute; left: 0%; right: 17.32%; top: 0%; bottom: 0%; font-family: 'Argentum Sans'; font-style: normal; font-weight: 300; font-size: 16px; line-height: 21px; color: rgba(0,0,0,0.4);">Подробнее</div>
-        <div style="box-sizing: border-box; position: absolute; left: 85.04%; right: 0%; top: 42.86%; bottom: 57.14%; border: 1px solid rgba(0,0,0,0.4); transform: rotate(0deg);"></div>
+<div class="phone" id="phoneContainer">
+    <!-- ===================== ГЛАВНАЯ СТРАНИЦА (длинная) ===================== -->
+    <div class="main-page" id="mainPage">
+        <!-- Rectangle 3 / Group 1 -->
+        <div style="position: absolute; width: 390px; height: 477px; left: 0px; top: 129px; background: #DDDDDD; background: color(display-p3 0.867 0.867 0.867); box-shadow: 0px 4px 8.7px rgba(0,0,0,0.07), inset 0px 4px 11.6px rgba(0,0,0,0.25); border-radius: 0px 0px 80px 80px;"></div>
+        
+        <!-- Vector (декор) -->
+        <div style="position: absolute; left: 11.79%; right: 11.79%; top: 7.76%; bottom: 82.79%; background: #E6E6E6; background: color(display-p3 0.902 0.902 0.902); box-shadow: 0px 4px 4px rgba(0,0,0,0.13);"></div>
+        
+        <!-- Заголовок "Арахнофобия" -->
+        <div style="position: absolute; width: 356px; height: 42px; left: 17px; top: 169px; font-family: 'Vipnagorgialla'; font-style: normal; font-weight: 700; font-size: 36px; line-height: 43px; text-align: center; color: #000000;">Арахнофобия</div>
+        
+        <!-- Подзаголовок -->
+        <div style="position: absolute; width: 356px; height: 42px; left: 17px; top: 219px; font-family: 'Argentum Sans'; font-style: normal; font-weight: 300; font-size: 20px; line-height: 26px; text-align: center; color: #000000;">И как же от нее избавиться?</div>
+        
+        <!-- Что такое арахнофобия? -->
+        <div style="position: absolute; width: 397px; height: 73px; left: 9px; top: 664px; font-family: 'Vipnagorgialla'; font-weight: 700; font-size: 28px; line-height: 34px; color: #000000;">Что такое арахнофобия?</div>
+        
+        <!-- Текст описания -->
+        <div style="position: absolute; width: 356px; height: 135px; left: 9px; top: 754px; font-family: 'Argentum Sans'; font-weight: 500; font-size: 16px; line-height: 21px; color: #000000;">Арахнофобия — распространенный и часто необоснованный страх пауков. Даже картинки и видео с паукообразными могут вызывать панический страх у людей.</div>
+        
+        <!-- Линия 1 -->
+        <div style="position: absolute; width: 126px; height: 0px; left: 9px; top: 921px; border: 1px solid rgba(0,0,0,0.4); filter: blur(0.5px);"></div>
+        
+        <!-- Картинка заглушка 2026-04-03... -->
+        <div class="mock-img" style="position: absolute; width: 364px; height: 198px; left: 13px; top: 979px; background: #b0a790; border-radius: 0px 110px; background-image: url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 364 198\"><rect width=\"364\" height=\"198\" fill=\"%23927c64\"/><text x=\"50%\" y=\"50%\" dominant-baseline=\"middle\" text-anchor=\"middle\" fill=\"white\" font-size=\"20\">🕷️ паук</text></svg>');">🕷️</div>
+        
+        <!-- ========= Блок ПРОЯВЛЕНИЯ ========= -->
+        <div style="position: absolute; width: 254px; height: 38px; left: 13px; top: 1244px; font-family: 'Vipnagorgialla'; font-weight: 700; font-size: 28px; line-height: 34px; color: #000000;">Проявления</div>
+        <div style="position: absolute; width: 356px; height: 69px; left: 13px; top: 1336px; font-family: 'Argentum Sans'; font-weight: 300; font-size: 16px; line-height: 21px; color: #000000;">Существует ряд проявлений данной фобии. Это как и физические реакции, так и эмоциональные.</div>
+        <!-- Кнопка Подробнее (проявления) -->
+        <div class="clickable" data-page="page2" style="position: absolute; width: 127px; height: 28px; left: 14px; top: 1443px;">
+            <div style="position: absolute; left: 0%; right: 17.32%; top: 0%; bottom: 0%; font-family: 'Argentum Sans'; font-weight: 300; font-size: 16px; line-height: 21px; color: rgba(0,0,0,0.4);">Подробнее</div>
+            <div style="box-sizing: border-box; position: absolute; left: 85.04%; right: 0%; top: 42.86%; bottom: 57.14%; border: 1px solid rgba(0,0,0,0.4);"></div>
+        </div>
+        <!-- Линия 2 -->
+        <div style="position: absolute; width: 126px; height: 0px; left: 13px; top: 1309px; border: 1px solid rgba(0,0,0,0.4); filter: blur(0.5px);"></div>
+        
+        <!-- ========= Блок ПРИЧИНЫ ========= -->
+        <div style="position: absolute; width: 254px; height: 61px; left: 14px; top: 1588px; font-family: 'Vipnagorgialla'; font-weight: 700; font-size: 28px; line-height: 34px; color: #000000;">Причины появления</div>
+        <div style="position: absolute; width: 356px; height: 69px; left: 14px; top: 1703px; font-family: 'Argentum Sans'; font-weight: 300; font-size: 16px; line-height: 21px; color: #000000;">Причины появления различны. Негативный личный опыт, влияние окружения. Все это могло появлиять.</div>
+        <div class="clickable" data-page="page3" style="position: absolute; width: 127px; height: 28px; left: 13px; top: 1810px;">
+            <div style="position: absolute; left: 0%; right: 17.32%; top: 0%; bottom: 0%; font-family: 'Argentum Sans'; font-weight: 300; font-size: 16px; line-height: 21px; color: rgba(0,0,0,0.4);">Подробнее</div>
+            <div style="box-sizing: border-box; position: absolute; left: 85.04%; right: 0%; top: 42.86%; bottom: 57.14%; border: 1px solid rgba(0,0,0,0.4);"></div>
+        </div>
+        <div style="position: absolute; width: 126px; height: 0px; left: 14px; top: 1676px; border: 1px solid rgba(0,0,0,0.4); filter: blur(0.5px);"></div>
+        
+        <!-- ========= Блок КАК УМЕНЬШИТЬ СТРАХ ========= -->
+        <div style="position: absolute; width: 346px; height: 61px; left: 15px; top: 1955px; font-family: 'Vipnagorgialla'; font-weight: 700; font-size: 28px; line-height: 34px; color: #000000;">Как уменьшить страх?</div>
+        <div style="position: absolute; width: 356px; height: 62px; left: 15px; top: 2070px; font-family: 'Argentum Sans'; font-weight: 300; font-size: 16px; line-height: 21px; color: #000000;">Есть разные способы побороть фобию. От осознания, до постепенного привыкания и работы с мыслями.</div>
+        <div class="clickable" data-page="page4" style="position: absolute; width: 127px; height: 28px; left: 14px; top: 2170px;">
+            <div style="position: absolute; left: 0%; right: 17.32%; top: 0%; bottom: 0%; font-family: 'Argentum Sans'; font-weight: 300; font-size: 16px; line-height: 21px; color: rgba(0,0,0,0.4);">Подробнее</div>
+            <div style="box-sizing: border-box; position: absolute; left: 85.04%; right: 0%; top: 42.86%; bottom: 57.14%; border: 1px solid rgba(0,0,0,0.4);"></div>
+        </div>
+        <div style="position: absolute; width: 126px; height: 0px; left: 15px; top: 2043px; border: 1px solid rgba(0,0,0,0.4); filter: blur(0.5px);"></div>
+        
+        <!-- Милый паук картинка -->
+        <div class="mock-img" style="position: absolute; width: 363.79px; height: 264px; left: 12px; top: 2326px; background: #aaa; border-radius: 0px 110px; background-image: url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 364 264\"><circle cx=\"100\" cy=\"130\" r=\"45\" fill=\"%23444444\"/><circle cx=\"260\" cy=\"130\" r=\"45\" fill=\"%23444444\"/><ellipse cx=\"180\" cy=\"140\" rx=\"50\" ry=\"35\" fill=\"%23666666\"/><text x=\"50%\" y=\"70%\" fill=\"white\" font-size=\"28\">🕷️</text></svg>');">🕷️</div>
+        
+        <!-- Rectangle 5 footer -->
+        <div style="position: absolute; width: 390px; height: 658px; left: 0px; top: 2735px; background: #FFFFFF;"></div>
+        <div style="position: absolute; width: 207px; height: 38px; left: 15px; top: 2766px; font-family: 'Vipnagorgialla'; font-weight: 400; font-size: 32px; line-height: 38px; color: #000000;">Spiders</div>
+        <div style="position: absolute; width: 67px; height: 21px; left: 15px; top: 2831px; font-family: 'Argentum Sans'; font-weight: 500; font-size: 16px; line-height: 21px; color: #000000;">Contact</div>
+        <div style="position: absolute; width: 145px; height: 21px; left: 15px; top: 2881px; font-family: 'Argentum Sans'; font-weight: 300; font-size: 14px; line-height: 18px; color: #000000;">+7 999 888 77 67</div>
+        <div style="position: absolute; width: 177px; height: 21px; left: 15px; top: 2914px; font-family: 'Argentum Sans'; font-weight: 300; font-size: 14px; line-height: 18px; color: #000000;">spiders333@gmail.com</div>
+        
+        <!-- декоративные векторы внизу -->
+        <div style="position: absolute; width: 557px; height: 343px; left: -109px; top: 3036px; background: #F0F0F0; box-shadow: inset 0px 4px 17.8px rgba(0,0,0,0.09);"></div>
+        <div style="position: absolute; width: 557px; height: 343px; left: -119px; top: 3152px; background: #D3D3D3; box-shadow: inset 0px 4px 17.8px rgba(0,0,0,0.09);"></div>
+        <div style="position: absolute; width: 557px; height: 343px; left: -96px; top: 3267px; background: #7E7E7E; box-shadow: inset 0px 4px 17.8px rgba(0,0,0,0.09);"></div>
+        
+        <!-- три точки -->
+        <div style="position: absolute; left: 3.85%; right: 89.23%; top: 88.03%; bottom: 11.17%; background: #000000; width: 8px; height: 8px; border-radius: 50%;"></div>
+        <div style="position: absolute; left: 14.1%; right: 78.97%; top: 88.03%; bottom: 11.17%; background: #000000; width: 8px; height: 8px; border-radius: 50%;"></div>
+        <div style="position: absolute; left: 24.36%; right: 68.72%; top: 88.03%; bottom: 11.17%; background: #000000; width: 8px; height: 8px; border-radius: 50%;"></div>
+        
+        <!-- ТРИ ПОЛОСКИ (меню), открывает страницу 5 (iPhone 13 & 14 - 5) -->
+        <div class="clickable" data-page="page5" style="position: absolute; width: 21px; height: 16px; left: 328px; top: 80px; cursor: pointer;">
+            <div style="position: absolute; left: 0%; right: 0%; top: 0%; bottom: 100%; border: 2px solid #000000;"></div>
+            <div style="position: absolute; left: 0%; right: 0%; top: 50%; bottom: 50%; border: 2px solid #000000;"></div>
+            <div style="position: absolute; left: 0%; right: 0%; top: 100%; bottom: 0%; border: 2px solid #000000;"></div>
+        </div>
+        
+        <!-- Логотип Spiders -->
+        <div style="position: absolute; width: 134px; height: 30px; left: 25px; top: 74px; font-family: 'Vipnagorgialla'; font-weight: 400; font-size: 24px; line-height: 29px; color: #000000;">Spiders</div>
+        <!-- Rectangle 4 белый фон за шапкой -->
+        <div style="position: absolute; width: 418px; height: 157px; left: -15px; top: -28px; background: #FFFFFF;"></div>
     </div>
-    
-    <!-- Линия 2 -->
-    <div style="position: absolute; width: 126px; height: 0px; left: 13px; top: 1309px; border: 1px solid rgba(0,0,0,0.4); filter: blur(0.5px);"></div>
-    
-    <!-- Заголовок "Причины появления" -->
-    <div style="position: absolute; width: 254px; height: 61px; left: 14px; top: 1588px; font-family: 'Vipnagorgialla'; font-style: normal; font-weight: 700; font-size: 28px; line-height: 34px; color: #000000;">Причины появления</div>
-    
-    <!-- Текст причины -->
-    <div style="position: absolute; width: 356px; height: 69px; left: 14px; top: 1703px; font-family: 'Argentum Sans'; font-style: normal; font-weight: 300; font-size: 16px; line-height: 21px; color: #000000;">Причины появления различны. Негативный личный опыт, влияние окружения. Все это могло появлиять.</div>
-    
-    <!-- Кнопка "Подробнее" Component 2 -->
-    <div style="position: absolute; width: 127px; height: 28px; left: 13px; top: 1810px; cursor: pointer;" onclick="location.href='#page-prichiny'">
-        <div style="position: absolute; left: 0%; right: 17.32%; top: 0%; bottom: 0%; font-family: 'Argentum Sans'; font-style: normal; font-weight: 300; font-size: 16px; line-height: 21px; color: rgba(0,0,0,0.4);">Подробнее</div>
-        <div style="box-sizing: border-box; position: absolute; left: 85.04%; right: 0%; top: 42.86%; bottom: 57.14%; border: 1px solid rgba(0,0,0,0.4);"></div>
-    </div>
-    
-    <!-- Линия 3 -->
-    <div style="position: absolute; width: 126px; height: 0px; left: 14px; top: 1676px; border: 1px solid rgba(0,0,0,0.4); filter: blur(0.5px);"></div>
-    
-    <!-- Заголовок "Как уменьшить страх?" -->
-    <div style="position: absolute; width: 346px; height: 61px; left: 15px; top: 1955px; font-family: 'Vipnagorgialla'; font-style: normal; font-weight: 700; font-size: 28px; line-height: 34px; color: #000000;">Как уменьшить страх?</div>
-    
-    <!-- Текст советы -->
-    <div style="position: absolute; width: 356px; height: 62px; left: 15px; top: 2070px; font-family: 'Argentum Sans'; font-style: normal; font-weight: 300; font-size: 16px; line-height: 21px; color: #000000;">Есть разные способы побороть фобию. От осознания, до постепенного привыкания и работы с мыслями.</div>
-    
-    <!-- Кнопка "Подробнее" Component 3 -->
-    <div style="position: absolute; width: 127px; height: 28px; left: 14px; top: 2170px; cursor: pointer;" onclick="location.href='#page-reduces'">
-        <div style="position: absolute; left: 0%; right: 17.32%; top: 0%; bottom: 0%; font-family: 'Argentum Sans'; font-style: normal; font-weight: 300; font-size: 16px; line-height: 21px; color: rgba(0,0,0,0.4);">Подробнее</div>
-        <div style="box-sizing: border-box; position: absolute; left: 85.04%; right: 0%; top: 42.86%; bottom: 57.14%; border: 1px solid rgba(0,0,0,0.4);"></div>
-    </div>
-    
-    <!-- Линия 4 -->
-    <div style="position: absolute; width: 126px; height: 0px; left: 15px; top: 2043px; border: 1px solid rgba(0,0,0,0.4); filter: blur(0.5px);"></div>
-    
-    <!-- Милый паук картинка generate_a_cute_small_spider -->
-    <div style="position: absolute; width: 363.79px; height: 264px; left: 12px; top: 2326px; background: #b9b9b9; border-radius: 0px 110px; background-image: url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 364 264\"><circle cx=\"100\" cy=\"120\" r=\"40\" fill=\"%23333\"/><circle cx=\"260\" cy=\"120\" r=\"40\" fill=\"%23333\"/><rect x=\"140\" y=\"80\" width=\"80\" height=\"80\" fill=\"%23555\"/><text x=\"50%\" y=\"50%\" fill=\"white\">🕷️ cute spider</text></svg>'); background-size: cover;" class="mock-img">🐭</div>
-    
-    <!-- Rectangle 5 footer белый -->
-    <div style="position: absolute; width: 390px; height: 658px; left: 0px; top: 2735px; background: #FFFFFF;"></div>
-    
-    <!-- Spiders footer -->
-    <div style="position: absolute; width: 207px; height: 38px; left: 15px; top: 2766px; font-family: 'Vipnagorgialla'; font-style: normal; font-weight: 400; font-size: 32px; line-height: 38px; color: #000000;">Spiders</div>
-    
-    <!-- Contact -->
-    <div style="position: absolute; width: 67px; height: 21px; left: 15px; top: 2831px; font-family: 'Argentum Sans'; font-style: normal; font-weight: 500; font-size: 16px; line-height: 21px; color: #000000;">Contact</div>
-    
-    <!-- Телефон -->
-    <div style="position: absolute; width: 145px; height: 21px; left: 15px; top: 2881px; font-family: 'Argentum Sans'; font-style: normal; font-weight: 300; font-size: 14px; line-height: 18px; color: #000000;">+7 999 888 77 67</div>
-    
-    <!-- Email -->
-    <div style="position: absolute; width: 177px; height: 21px; left: 15px; top: 2914px; font-family: 'Argentum Sans'; font-style: normal; font-weight: 300; font-size: 14px; line-height: 18px; color: #000000;">spiders333@gmail.com</div>
-    
-    <!-- Декоративные векторы внизу -->
-    <div style="position: absolute; width: 557px; height: 343px; left: -109px; top: 3036px; background: #F0F0F0; box-shadow: inset 0px 4px 17.8px rgba(0,0,0,0.09);"></div>
-    <div style="position: absolute; width: 557px; height: 343px; left: -119px; top: 3152px; background: #D3D3D3; box-shadow: inset 0px 4px 17.8px rgba(0,0,0,0.09);"></div>
-    <div style="position: absolute; width: 557px; height: 343px; left: -96px; top: 3267px; background: #7E7E7E; box-shadow: inset 0px 4px 17.8px rgba(0,0,0,0.09);"></div>
-    
-    <!-- Три маленькие точки (черные векторы) -->
-    <div style="position: absolute; left: 3.85%; right: 89.23%; top: 88.03%; bottom: 11.17%; background: #000000; width: 8px; height: 8px; border-radius: 50%;"></div>
-    <div style="position: absolute; left: 14.1%; right: 78.97%; top: 88.03%; bottom: 11.17%; background: #000000; width: 8px; height: 8px; border-radius: 50%;"></div>
-    <div style="position: absolute; left: 24.36%; right: 68.72%; top: 88.03%; bottom: 11.17%; background: #000000; width: 8px; height: 8px; border-radius: 50%;"></div>
-    
-    <!-- ===================== СТРАНИЦА 2 (Проявления подробно) ===================== -->
-    <div id="page-proyavleniya" style="position: absolute; width: 390px; height: 844px; left: 0px; top: 3380px; background: #F0F0F0; background: color(display-p3 0.941 0.941 0.941);">
-        <!-- Назад -->
-        <div style="position: absolute; width: 78px; height: 22px; left: 22px; top: 71px; cursor: pointer;" onclick="location.href='#'">
-            <div style="position: absolute; left: 28.21%; right: 0%; top: 0%; bottom: 0%; font-family: 'Argentum Sans'; font-weight: 300; font-size: 16px; color: rgba(0,0,0,0.4);">Назад</div>
+
+    <!-- ===================== СТРАНИЦА 2 (Проявления подробно) iPhone 13 & 14 - 2 ===================== -->
+    <div id="page2" class="page" style="top:0; left:0;">
+        <div style="position: absolute; width: 390px; height: 844px; left: 0px; top: 0px; background: #F0F0F0;"></div>
+        <!-- Кнопка назад -->
+        <div class="clickable back-to-main" style="position: absolute; width: 78px; height: 22px; left: 22px; top: 71px;">
+            <div style="position: absolute; left: 28.21%; right: 0%; top: 0%; bottom: 0%; font-family: 'Argentum Sans'; font-weight: 300; font-size: 16px; line-height: 21px; color: rgba(0,0,0,0.4);">Назад</div>
             <div style="box-sizing: border-box; position: absolute; left: 0%; right: 75.64%; top: 50%; bottom: 50%; border: 1px solid rgba(0,0,0,0.4); transform: matrix(-1,0,0,1,0,0);"></div>
         </div>
         <div style="position: absolute; width: 254px; height: 38px; left: 22px; top: 133px; font-family: 'Vipnagorgialla'; font-weight: 700; font-size: 28px; line-height: 34px; color: #000000;">Проявления</div>
@@ -210,11 +222,12 @@
             <strong>Навязчивые мысли</strong><br> Помимо вышеперечисленного, фобия может проявляться в виде навязчивых мыслях о пауках даже тогда, когда по близости их нет. Такие мысли очень тяжело контролировать.
         </div>
     </div>
-    
-    <!-- ===================== СТРАНИЦА 3 (Причины появления подробно) ===================== -->
-    <div id="page-prichiny" style="position: absolute; width: 390px; height: 844px; left: 0px; top: 4228px; background: #F0F0F0;">
-        <div style="position: absolute; width: 78px; height: 22px; left: 22px; top: 71px; cursor: pointer;" onclick="location.href='#'">
-            <div style="position: absolute; left: 28.21%; right: 0%; top: 0%; bottom: 0%; font-family: 'Argentum Sans'; font-weight: 300; font-size: 16px; color: rgba(0,0,0,0.4);">Назад</div>
+
+    <!-- ===================== СТРАНИЦА 3 (Причины появления) iPhone 13 & 14 - 3 ===================== -->
+    <div id="page3" class="page">
+        <div style="position: absolute; width: 390px; height: 844px; left: 0px; top: 0px; background: #F0F0F0;"></div>
+        <div class="clickable back-to-main" style="position: absolute; width: 78px; height: 22px; left: 22px; top: 71px;">
+            <div style="position: absolute; left: 28.21%; right: 0%; top: 0%; bottom: 0%; font-family: 'Argentum Sans'; font-weight: 300; font-size: 16px; line-height: 21px; color: rgba(0,0,0,0.4);">Назад</div>
             <div style="box-sizing: border-box; position: absolute; left: 0%; right: 75.64%; top: 50%; bottom: 50%; border: 1px solid rgba(0,0,0,0.4); transform: matrix(-1,0,0,1,0,0);"></div>
         </div>
         <div style="position: absolute; width: 254px; height: 61px; left: 22px; top: 133px; font-family: 'Vipnagorgialla'; font-weight: 700; font-size: 28px; line-height: 34px; color: #000000;">Причины появления</div>
@@ -224,11 +237,12 @@
             <strong>Социальные установки</strong><br> В фильмах, книгах и картинах зачастую пауки изображены огромными, страшными и опасными существами. Такие образы закрепляются в сознании человека и усиливают страх.
         </div>
     </div>
-    
-    <!-- ===================== СТРАНИЦА 4 (Как уменьшить страх? подробно) ===================== -->
-    <div id="page-reduces" style="position: absolute; width: 390px; height: 844px; left: 0px; top: 5076px; background: #F0F0F0;">
-        <div style="position: absolute; width: 78px; height: 22px; left: 22px; top: 71px; cursor: pointer;" onclick="location.href='#'">
-            <div style="position: absolute; left: 28.21%; right: 0%; top: 0%; bottom: 0%; font-family: 'Argentum Sans'; font-weight: 300; font-size: 16px; color: rgba(0,0,0,0.4);">Назад</div>
+
+    <!-- ===================== СТРАНИЦА 4 (Как уменьшить страх?) iPhone 13 & 14 - 4 ===================== -->
+    <div id="page4" class="page">
+        <div style="position: absolute; width: 390px; height: 844px; left: 0px; top: 0px; background: #F0F0F0;"></div>
+        <div class="clickable back-to-main" style="position: absolute; width: 78px; height: 22px; left: 22px; top: 71px;">
+            <div style="position: absolute; left: 28.21%; right: 0%; top: 0%; bottom: 0%; font-family: 'Argentum Sans'; font-weight: 300; font-size: 16px; line-height: 21px; color: rgba(0,0,0,0.4);">Назад</div>
             <div style="box-sizing: border-box; position: absolute; left: 0%; right: 75.64%; top: 50%; bottom: 50%; border: 1px solid rgba(0,0,0,0.4); transform: matrix(-1,0,0,1,0,0);"></div>
         </div>
         <div style="position: absolute; width: 346px; height: 61px; left: 22px; top: 133px; font-family: 'Vipnagorgialla'; font-weight: 700; font-size: 28px; line-height: 34px; color: #000000;">Как уменьшить страх?</div>
@@ -238,47 +252,93 @@
             <strong>Работа с мыслями</strong><br> Когда появляются такие мысли, как “Он обязательно меня укусит” или “Он прыгнет на меня”, попробовать заменить их на более позитивные, например “Он не ядовитый” или “Он сам меня боится”.
         </div>
     </div>
-    
-    <!-- ========== ДОПОЛНИТЕЛЬНАЯ СТРАНИЦА-МЕНЮ (iPhone 13 & 14 - 5) с краткими ссылками ========== -->
-    <div style="position: absolute; width: 390px; height: 844px; left: 0px; top: 5924px; background: #F0F0F0;">
-        <!-- Назад с иконкой -->
-        <div style="position: absolute; width: 78px; height: 22px; left: 22px; top: 71px; cursor: pointer;" onclick="location.href='#'">
-            <div style="position: absolute; left: 28.21%; right: 0%; top: 0%; bottom: 0%; font-family: 'Argentum Sans'; font-weight: 300; font-size: 16px; color: rgba(0,0,0,0.4);">Назад</div>
+
+    <!-- ===================== СТРАНИЦА 5 (Меню с тремя пунктами) iPhone 13 & 14 - 5 ===================== -->
+    <div id="page5" class="page">
+        <div style="position: absolute; width: 390px; height: 844px; left: 0px; top: 0px; background: #F0F0F0;"></div>
+        <!-- Кнопка назад -->
+        <div class="clickable back-to-main" style="position: absolute; width: 78px; height: 22px; left: 22px; top: 71px;">
+            <div style="position: absolute; left: 28.21%; right: 0%; top: 0%; bottom: 0%; font-family: 'Argentum Sans'; font-weight: 300; font-size: 16px; line-height: 21px; color: rgba(0,0,0,0.4);">Назад</div>
             <div style="box-sizing: border-box; position: absolute; left: 0%; right: 75.64%; top: 59.09%; bottom: 40.91%; border: 1px solid rgba(0,0,0,0.4); transform: matrix(-1,0,0,1,0,0);"></div>
         </div>
-        <!-- быстрые ссылки на разделы -->
-        <div style="position: absolute; width: 254px; height: 29px; left: 22px; top: 149px; font-family: 'Vipnagorgialla'; font-weight: 700; font-size: 28px; line-height: 34px; color: #000; cursor: pointer;" onclick="location.href='#page-proyavleniya'">Проявления</div>
+        
+        <!-- пункты меню - кликабельные строки, переносят на соответствующие страницы -->
+        <div class="clickable" data-page="page2" style="position: absolute; width: 254px; height: 29px; left: 22px; top: 149px;">
+            <div style="font-family: 'Vipnagorgialla'; font-weight: 700; font-size: 28px; line-height: 34px; color: #000000;">Проявления</div>
+        </div>
         <div style="position: absolute; width: 126px; height: 0px; left: 23px; top: 222px; border: 1px solid rgba(0,0,0,0.4); filter: blur(0.5px);"></div>
         
-        <div style="position: absolute; width: 254px; height: 61px; left: 22px; top: 267px; font-family: 'Vipnagorgialla'; font-weight: 700; font-size: 28px; line-height: 34px; color: #000; cursor: pointer;" onclick="location.href='#page-prichiny'">Причины появления</div>
+        <div class="clickable" data-page="page3" style="position: absolute; width: 254px; height: 61px; left: 22px; top: 267px;">
+            <div style="font-family: 'Vipnagorgialla'; font-weight: 700; font-size: 28px; line-height: 34px; color: #000000;">Причины появления</div>
+        </div>
         <div style="position: absolute; width: 126px; height: 0px; left: 22px; top: 372px; border: 1px solid rgba(0,0,0,0.4); filter: blur(0.5px);"></div>
         
-        <div style="position: absolute; width: 327px; height: 61px; left: 22px; top: 416px; font-family: 'Vipnagorgialla'; font-weight: 700; font-size: 28px; line-height: 34px; color: #000; cursor: pointer;" onclick="location.href='#page-reduces'">Как уменьшить страх?</div>
-        <!-- декоративный групповой фон -->
+        <div class="clickable" data-page="page4" style="position: absolute; width: 327px; height: 61px; left: 22px; top: 416px;">
+            <div style="font-family: 'Vipnagorgialla'; font-weight: 700; font-size: 28px; line-height: 34px; color: #000000;">Как уменьшить страх?</div>
+        </div>
+        
+        <!-- декоративный элемент Group 2 / вектор -->
         <div style="position: absolute; width: 548.05px; height: 508.55px; left: -271.32px; top: 589.89px; background: rgba(0,0,0,0.03);"></div>
+        <div style="position: absolute; left: 5.64%; right: 62.05%; top: 61.73%; bottom: 38.27%; border: 1px solid rgba(0,0,0,0.4); filter: blur(0.5px);"></div>
     </div>
-    
-    <!-- Запас по высоте: оригинальный макет 3376px, но с доп. страницами общая высота больше, растянем контейнер автоматически -->
 </div>
+
 <script>
-    // Небольшой скрипт, чтобы обеспечить плавную навигацию между якорями и корректную общую высоту
-    (function(){
-        let phoneDiv = document.querySelector('.phone-app');
-        if(phoneDiv) {
-            // вычисляем общую высоту на основе последнего элемента (приблизительно 6800px)
-            let maxHeight = 0;
-            for(let el of phoneDiv.children) {
-                let top = parseFloat(el.style.top) || 0;
-                let height = parseFloat(el.offsetHeight);
-                if(top+height > maxHeight) maxHeight = top+height;
-            }
-            phoneDiv.style.height = (maxHeight + 40) + 'px';
+    // Управление переключением страниц
+    const mainPage = document.getElementById('mainPage');
+    const pages = {
+        page2: document.getElementById('page2'),
+        page3: document.getElementById('page3'),
+        page4: document.getElementById('page4'),
+        page5: document.getElementById('page5')
+    };
+    
+    // Функция показа главной страницы (скрываем все .page, показываем mainPage)
+    function showMain() {
+        mainPage.style.display = 'block';
+        for (let key in pages) {
+            pages[key].style.display = 'none';
         }
-        // обработка кликов на "Назад" (привязка к главному экрану)
-        document.querySelectorAll('[onclick*="location.href=\'#\'"]').forEach(btn => {
-            btn.setAttribute('onclick', "window.scrollTo({top: 0, behavior: 'smooth'});");
+        // Прокручиваем контейнер вверх, чтобы при возврате на главную не оставался скролл
+        document.querySelector('.phone').scrollTop = 0;
+    }
+    
+    // Показать конкретную страницу (page2,page3,page4,page5)
+    function showPage(pageId) {
+        mainPage.style.display = 'none';
+        for (let key in pages) {
+            pages[key].style.display = 'none';
+        }
+        if (pages[pageId]) {
+            pages[pageId].style.display = 'block';
+            document.querySelector('.phone').scrollTop = 0;
+        }
+    }
+    
+    // Назначаем обработчики на все кликабельные элементы с атрибутом data-page
+    document.querySelectorAll('.clickable[data-page]').forEach(el => {
+        el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const pageId = el.getAttribute('data-page');
+            if (pageId && pages[pageId]) {
+                showPage(pageId);
+            }
         });
-    })();
+    });
+    
+    // Все кнопки "Назад" (class="back-to-main") возвращают на главную
+    document.querySelectorAll('.back-to-main').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            showMain();
+        });
+    });
+    
+    // Также на случай если три полоски или другие элементы меню должны закрываться - уже обработано data-page
+    // Дополнительно убедимся, что при клике на пустые области ничего не ломается
+    // Начальное состояние: главная страница активна
+    showMain();
 </script>
 </body>
 </html>
+```
